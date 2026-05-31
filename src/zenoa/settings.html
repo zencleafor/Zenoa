@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zenoa Settings</title>
+    <style>
+      :root {
+        --bg: #0c121b;
+        --panel: #121b28;
+        --line: #24354e;
+        --text: #eff5ff;
+        --muted: #9caeca;
+        --accent: #2563eb;
+        --accent-2: #1d4ed8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      body {
+        overflow-y: auto;
+      }
+
+      *::-webkit-scrollbar {
+        width: 11px;
+        height: 11px;
+      }
+
+      *::-webkit-scrollbar-track {
+        background: #0e1623;
+        border-radius: 999px;
+      }
+
+      *::-webkit-scrollbar-thumb {
+        background: #2a3f5e;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+      }
+
+      *::-webkit-scrollbar-thumb:hover {
+        background: #37557d;
+        background-clip: padding-box;
+      }
+
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 18px;
+      }
+
+      .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 1.43rem;
+        font-weight: 620;
+      }
+
+      .section {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        margin: 0 0 10px;
+        font-size: 0.86rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .field {
+        margin-bottom: 10px;
+      }
+
+      .label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      select,
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        height: 38px;
+        border: 1px solid var(--line);
+        background: #0f1724;
+        color: var(--text);
+        border-radius: 8px;
+        padding: 0 10px;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      input[type="number"] {
+        appearance: textfield;
+        -moz-appearance: textfield;
+      }
+
+      input[type="number"]::-webkit-outer-spin-button,
+      input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .capture-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .capture-row input {
+        flex: 1;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 34px;
+      }
+
+      button {
+        border: 1px solid var(--line);
+        background: #1b2a40;
+        color: var(--text);
+        border-radius: 8px;
+        height: 34px;
+        padding: 0 12px;
+        font-size: 0.93rem;
+        cursor: pointer;
+      }
+
+      .primary {
+        background: var(--accent);
+        border-color: #2e66da;
+      }
+
+      .download-btn {
+        background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        border-color: #3970df;
+        min-width: 132px;
+      }
+
+      .download-btn:disabled {
+        opacity: 0.65;
+        cursor: default;
+      }
+
+      .capture-indicator {
+        margin-top: 8px;
+        min-height: 16px;
+        font-size: 0.86rem;
+        color: #8ec5ff;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .status {
+        min-height: 18px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        margin-bottom: 8px;
+      }
+
+      .dev-block {
+        margin-top: 0;
+      }
+
+      .dev-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .preset-row {
+        display: grid;
+        grid-template-columns: 1fr auto auto auto;
+        gap: 8px;
+        align-items: end;
+      }
+
+      .preset-name {
+        width: 100%;
+      }
+
+      .hint {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .progress-wrap {
+        margin-top: 8px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #0f1724;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #2563eb, #3b82f6);
+        transition: width 120ms linear;
+      }
+
+      .progress-text {
+        margin-top: 6px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+
+      .model-install-state {
+        margin-top: 8px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+
+      .model-install-state .installed {
+        color: #34d399;
+        font-weight: 600;
+      }
+
+      .model-install-state .not-installed {
+        color: #f87171;
+        font-weight: 600;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="title-row">
+        <h1 class="title">Zenoa Settings</h1>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Hotkey</h2>
+        <div class="field">
+          <label class="label" for="hotkeyField">Global shortcut</label>
+          <div class="capture-row">
+            <input id="hotkeyField" type="text" readonly />
+            <button id="captureBtn" type="button">Change</button>
+          </div>
+          <div id="captureIndicator" class="capture-indicator"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Speech</h2>
+        <div class="field">
+          <label class="label" for="processingMethodSelect">Processing function</label>
+          <select id="processingMethodSelect"></select>
+        </div>
+        <div class="field" id="standardModelField">
+          <label class="label" for="modelModeSelect">Model mode</label>
+          <select id="modelModeSelect"></select>
+        </div>
+        <div class="field" id="standardAudioField">
+          <label class="label" for="audioModeSelect">Audio source</label>
+          <select id="audioModeSelect"></select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="whisperPresetSelect">Whisper preset</label>
+          <div class="preset-row">
+            <select id="whisperPresetSelect"></select>
+            <button id="addPresetBtn" type="button">Add Custom</button>
+            <button id="updatePresetBtn" type="button">Update</button>
+            <button id="deletePresetBtn" type="button">Delete</button>
+          </div>
+          <div style="margin-top:8px;">
+            <input id="presetNameField" class="preset-name" type="text" maxlength="60" placeholder="Custom preset name" />
+          </div>
+        </div>
+
+        <div class="field" id="whisperTuningField">
+          <label class="label">Whisper stream tuning</label>
+          <div class="dev-grid">
+            <div>
+              <label class="label" for="whisperStepMs">Step (ms)</label>
+              <input id="whisperStepMs" type="number" min="200" max="10000" step="100" />
+            </div>
+            <div>
+              <label class="label" for="whisperLengthMs">Length (ms)</label>
+              <input id="whisperLengthMs" type="number" min="500" max="20000" step="100" />
+            </div>
+            <div>
+              <label class="label" for="whisperKeepMs">Keep (ms)</label>
+              <input id="whisperKeepMs" type="number" min="0" max="10000" step="50" />
+            </div>
+            <div>
+              <label class="label" for="whisperThreads">Threads</label>
+              <input id="whisperThreads" type="number" min="1" max="32" step="1" />
+            </div>
+            <div>
+              <label class="label" for="whisperMaxTokens">Max tokens (-mt)</label>
+              <input id="whisperMaxTokens" type="number" min="1" max="512" step="1" />
+            </div>
+            <div>
+              <label class="label" for="whisperBeamSize">Beam size (-bs)</label>
+              <input id="whisperBeamSize" type="number" min="1" max="10" step="1" />
+            </div>
+            <div>
+              <label class="label" for="whisperVadThreshold">VAD threshold (-vth)</label>
+              <input id="whisperVadThreshold" type="number" min="0" max="1" step="0.01" />
+            </div>
+            <div>
+              <label class="label" for="whisperFreqThreshold">Freq threshold (-fth)</label>
+              <input id="whisperFreqThreshold" type="number" min="0" max="1000" step="1" />
+            </div>
+          </div>
+          <div class="hint">Presets are based on these values. You can tune and save custom presets.</div>
+        </div>
+
+        <div id="devBlock" class="dev-block hidden">
+          <div class="field">
+            <label class="label" for="devModelSelect">Exact model (Dev mode)</label>
+            <div class="row">
+              <select id="devModelSelect"></select>
+              <button id="downloadModelBtn" class="download-btn">Download Model</button>
+            </div>
+            <div id="modelInstallState" class="model-install-state"></div>
+            <div class="progress-wrap">
+              <div class="progress-bar">
+                <div class="progress-fill" id="modelProgressFill"></div>
+              </div>
+              <div class="progress-text" id="modelProgressText"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="exactAudioSelect">Exact input source (Dev mode)</label>
+            <select id="exactAudioSelect"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Behavior</h2>
+        <div class="field">
+          <label class="label" for="fontSizeSelect">Global font size</label>
+          <select id="fontSizeSelect">
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+          </select>
+        </div>
+
+        <div class="checkbox-row">
+          <input id="autoTypeOutput" type="checkbox" />
+          <label for="autoTypeOutput">Auto type into focused writable field</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="removeExpressions" type="checkbox" />
+          <label for="removeExpressions">Remove exclamations and expressions from output</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="keepOverlayVisible" type="checkbox" />
+          <label for="keepOverlayVisible">Keep overlay visible after dictation</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="devMode" type="checkbox" />
+          <label for="devMode">Dev mode (exact source/model and model download)</label>
+        </div>
+      </section>
+
+      <div class="status" id="status"></div>
+      <div class="actions">
+        <button id="openOutputBtn">Open Output Folder</button>
+        <button id="closeBtn">Close</button>
+        <button id="saveBtn" class="primary">Save</button>
+      </div>
+    </div>
+
+    <script>
+      const hotkeyField = document.getElementById("hotkeyField");
+      const captureBtn = document.getElementById("captureBtn");
+      const captureIndicator = document.getElementById("captureIndicator");
+      const processingMethodSelect = document.getElementById("processingMethodSelect");
+      const modelModeSelect = document.getElementById("modelModeSelect");
+      const audioModeSelect = document.getElementById("audioModeSelect");
+      const whisperPresetSelect = document.getElementById("whisperPresetSelect");
+      const addPresetBtn = document.getElementById("addPresetBtn");
+      const updatePresetBtn = document.getElementById("updatePresetBtn");
+      const deletePresetBtn = document.getElementById("deletePresetBtn");
+      const presetNameField = document.getElementById("presetNameField");
+      const devModelSelect = document.getElementById("devModelSelect");
+      const exactAudioSelect = document.getElementById("exactAudioSelect");
+      const downloadModelBtn = document.getElementById("downloadModelBtn");
+      const whisperStepMs = document.getElementById("whisperStepMs");
+      const whisperLengthMs = document.getElementById("whisperLengthMs");
+      const whisperKeepMs = document.getElementById("whisperKeepMs");
+      const whisperThreads = document.getElementById("whisperThreads");
+      const whisperMaxTokens = document.getElementById("whisperMaxTokens");
+      const whisperBeamSize = document.getElementById("whisperBeamSize");
+      const whisperVadThreshold = document.getElementById("whisperVadThreshold");
+      const whisperFreqThreshold = document.getElementById("whisperFreqThreshold");
+      const fontSizeSelect = document.getElementById("fontSizeSelect");
+      const autoTypeOutput = document.getElementById("autoTypeOutput");
+      const removeExpressions = document.getElementById("removeExpressions");
+      const keepOverlayVisible = document.getElementById("keepOverlayVisible");
+      const devMode = document.getElementById("devMode");
+      const saveBtn = document.getElementById("saveBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const openOutputBtn = document.getElementById("openOutputBtn");
+      const status = document.getElementById("status");
+      const devBlock = document.getElementById("devBlock");
+      const standardModelField = document.getElementById("standardModelField");
+      const standardAudioField = document.getElementById("standardAudioField");
+      const whisperTuningField = document.getElementById("whisperTuningField");
+      const modelProgressFill = document.getElementById("modelProgressFill");
+      const modelProgressText = document.getElementById("modelProgressText");
+      const modelInstallState = document.getElementById("modelInstallState");
+
+      let current = {
+        hotkey: "Control+Shift+Space",
+        audioSourceMode: "global-input",
+        captureId: -1,
+        modelMode: "balanced",
+        modelId: "whisper-small-en",
+        autoTypeOutput: true,
+        removeExpressions: true,
+        keepOverlayVisible: true,
+        uiFontSize: 14,
+        devMode: false,
+        processingMethodId: "overlap_stabilizer_high_chunk",
+        whisperPresetId: "preset_high_chunk",
+        whisperCustomPresets: [],
+        whisperStepMs: 2000,
+        whisperLengthMs: 6000,
+        whisperKeepMs: 300,
+        whisperThreads: 8,
+        whisperMaxTokens: 64,
+        whisperBeamSize: 5,
+        whisperVadThreshold: 0.6,
+        whisperFreqThreshold: 100
+      };
+      let capturedHotkey = current.hotkey;
+      let isCapturing = false;
+      let devModelsCache = [];
+      let whisperPresetOptionsCache = [];
+      let processingMethodsCache = [];
+      let suppressNextCaptureClick = false;
+
+      const normalizeKeyName = (event) => {
+        if (event.code && /^Key[A-Z]$/.test(event.code)) return event.code.slice(3);
+        if (event.code && /^Digit[0-9]$/.test(event.code)) return event.code.slice(5);
+        if (event.code && /^F[0-9]{1,2}$/i.test(event.code)) return event.code.toUpperCase();
+        if (event.code === "Space") return "Space";
+        return event.key && event.key.length === 1 ? event.key.toUpperCase() : event.key;
+      };
+
+      const buildHotkeyFromEvent = (event) => {
+        const parts = [];
+        if (event.ctrlKey) parts.push("Control");
+        if (event.altKey) parts.push("Alt");
+        if (event.shiftKey) parts.push("Shift");
+        if (event.metaKey) parts.push("Super");
+        const keyName = normalizeKeyName(event);
+        const ignored = ["Control", "Shift", "Alt", "Meta", "OS"];
+        if (!keyName || ignored.includes(keyName)) return "";
+        parts.push(keyName);
+        return parts.join("+");
+      };
+
+      const fillSelect = (selectNode, list, selectedValue, toLabel) => {
+        const previous = selectNode.value;
+        selectNode.innerHTML = "";
+        for (const item of list || []) {
+          const option = document.createElement("option");
+          option.value = String(item.id);
+          option.textContent = toLabel(item);
+          if (String(item.id) === String(selectedValue)) option.selected = true;
+          selectNode.appendChild(option);
+        }
+        if (previous && Array.from(selectNode.options).some((item) => item.value === previous)) {
+          selectNode.value = previous;
+        }
+      };
+
+      const getWhisperTuningValues = () => ({
+        whisperStepMs: Number(whisperStepMs.value),
+        whisperLengthMs: Number(whisperLengthMs.value),
+        whisperKeepMs: Number(whisperKeepMs.value),
+        whisperThreads: Number(whisperThreads.value),
+        whisperMaxTokens: Number(whisperMaxTokens.value),
+        whisperBeamSize: Number(whisperBeamSize.value),
+        whisperVadThreshold: Number(whisperVadThreshold.value),
+        whisperFreqThreshold: Number(whisperFreqThreshold.value)
+      });
+
+      const applyWhisperTuningValues = (values) => {
+        if (!values) return;
+        whisperStepMs.value = String(values.whisperStepMs ?? whisperStepMs.value ?? 2000);
+        whisperLengthMs.value = String(values.whisperLengthMs ?? whisperLengthMs.value ?? 6000);
+        whisperKeepMs.value = String(values.whisperKeepMs ?? whisperKeepMs.value ?? 300);
+        whisperThreads.value = String(values.whisperThreads ?? whisperThreads.value ?? 8);
+        whisperMaxTokens.value = String(values.whisperMaxTokens ?? whisperMaxTokens.value ?? 64);
+        whisperBeamSize.value = String(values.whisperBeamSize ?? whisperBeamSize.value ?? 5);
+        whisperVadThreshold.value = String(values.whisperVadThreshold ?? whisperVadThreshold.value ?? 0.6);
+        whisperFreqThreshold.value = String(values.whisperFreqThreshold ?? whisperFreqThreshold.value ?? 100);
+      };
+
+      const findPresetById = (id) => (whisperPresetOptionsCache || []).find((item) => String(item.id) === String(id));
+
+      const refreshPresetControls = () => {
+        const selected = findPresetById(whisperPresetSelect.value);
+        const canEdit = selected && selected.builtIn !== true;
+        updatePresetBtn.disabled = !canEdit;
+        deletePresetBtn.disabled = !canEdit;
+        if (selected) {
+          presetNameField.value = selected.name || "";
+        } else if (!presetNameField.value) {
+          presetNameField.value = "";
+        }
+      };
+
+      const renderModelInstallState = () => {
+        if (!devMode.checked) {
+          modelInstallState.textContent = "";
+          downloadModelBtn.disabled = true;
+          downloadModelBtn.textContent = "Download Model";
+          return;
+        }
+        const selectedId = devModelSelect.value;
+        const item = (devModelsCache || []).find((model) => String(model.id) === String(selectedId));
+        if (!item) {
+          modelInstallState.textContent = "";
+          downloadModelBtn.disabled = true;
+          downloadModelBtn.textContent = "Download Model";
+          return;
+        }
+        modelInstallState.innerHTML = item.isDownloaded
+          ? `Status: <span class="installed">Installed</span>`
+          : `Status: <span class="not-installed">Not installed</span>`;
+        downloadModelBtn.disabled = item.isDownloaded;
+        downloadModelBtn.textContent = item.isDownloaded ? "Installed" : "Download Model";
+      };
+
+      const renderDevVisibility = () => {
+        const isDev = devMode.checked === true;
+        devBlock.classList.toggle("hidden", !isDev);
+        standardModelField.classList.toggle("hidden", isDev);
+        standardAudioField.classList.toggle("hidden", isDev);
+        whisperTuningField.classList.toggle("hidden", !isDev);
+      };
+
+      const setCaptureState = (value) => {
+        isCapturing = value;
+        captureBtn.textContent = isCapturing ? "Stop" : "Change";
+        captureIndicator.textContent = isCapturing ? "Capturing keystrokes... press a key combination." : "";
+      };
+
+      const isButtonActivationKey = (event) =>
+        event.key === "Enter" || event.key === " " || event.key === "Spacebar" || event.code === "Space";
+
+      const hasAnyModifier = (event) => event.ctrlKey || event.altKey || event.metaKey || event.shiftKey;
+
+      const applyPayload = (payload) => {
+        if (!payload || !payload.settings) return;
+        current = payload.settings;
+        capturedHotkey = current.hotkey;
+        hotkeyField.value = capturedHotkey;
+        autoTypeOutput.checked = current.autoTypeOutput === true;
+        removeExpressions.checked = current.removeExpressions === true;
+        keepOverlayVisible.checked = current.keepOverlayVisible === true;
+        devMode.checked = current.devMode === true;
+        fontSizeSelect.value = String(current.uiFontSize || 14);
+        document.documentElement.style.fontSize = `${fontSizeSelect.value}px`;
+
+        fillSelect(modelModeSelect, payload.modelModes, current.modelMode, (item) => `${item.label} - ${item.description}`);
+        fillSelect(audioModeSelect, payload.commonAudioSources, current.audioSourceMode, (item) => item.label);
+        processingMethodsCache = payload.processingMethods || [];
+        fillSelect(processingMethodSelect, processingMethodsCache, current.processingMethodId, (item) => item.label);
+        whisperPresetOptionsCache = payload.whisperPresetOptions || [];
+        fillSelect(whisperPresetSelect, whisperPresetOptionsCache, current.whisperPresetId, (item) =>
+          item.builtIn ? `${item.name} (Built-in)` : `${item.name} (Custom)`
+        );
+        processingMethodSelect.disabled = processingMethodsCache.length <= 1;
+        whisperPresetSelect.disabled = whisperPresetOptionsCache.length <= 1;
+        addPresetBtn.classList.add("hidden");
+        updatePresetBtn.classList.add("hidden");
+        deletePresetBtn.classList.add("hidden");
+        if (presetNameField.parentElement) {
+          presetNameField.parentElement.classList.add("hidden");
+        }
+        devModelsCache = payload.devModels || [];
+        fillSelect(devModelSelect, payload.devModels, current.modelId, (item) => item.label);
+        fillSelect(exactAudioSelect, payload.exactAudioSources, current.captureId, (item) => item.label);
+        applyWhisperTuningValues(current);
+        renderDevVisibility();
+        renderModelInstallState();
+        refreshPresetControls();
+      };
+
+      const loadPayload = async () => {
+        const payload = await window.zenoa.getSettingsPayload();
+        applyPayload(payload);
+      };
+
+      captureBtn.addEventListener("click", (event) => {
+        if (suppressNextCaptureClick) {
+          suppressNextCaptureClick = false;
+          event.preventDefault();
+          return;
+        }
+        setCaptureState(!isCapturing);
+        captureBtn.blur();
+      });
+
+      captureBtn.addEventListener("keydown", (event) => {
+        if (hasAnyModifier(event) && isButtonActivationKey(event)) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      });
+
+      captureBtn.addEventListener("keyup", (event) => {
+        if (hasAnyModifier(event) && isButtonActivationKey(event)) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (!isCapturing) return;
+        event.preventDefault();
+        if (event.key === "Escape") {
+          setCaptureState(false);
+          status.textContent = "Hotkey capture canceled.";
+          return;
+        }
+        const accelerator = buildHotkeyFromEvent(event);
+        if (!accelerator) return;
+        capturedHotkey = accelerator;
+        hotkeyField.value = capturedHotkey;
+        setCaptureState(false);
+        suppressNextCaptureClick = true;
+        status.textContent = `Captured: ${capturedHotkey}`;
+      });
+
+      devMode.addEventListener("change", renderDevVisibility);
+      devMode.addEventListener("change", renderModelInstallState);
+      devModelSelect.addEventListener("change", renderModelInstallState);
+      fontSizeSelect.addEventListener("change", () => {
+        document.documentElement.style.fontSize = `${fontSizeSelect.value}px`;
+      });
+      whisperPresetSelect.addEventListener("change", () => {
+        const selected = findPresetById(whisperPresetSelect.value);
+        if (selected && selected.values) {
+          applyWhisperTuningValues(selected.values);
+        }
+        refreshPresetControls();
+      });
+
+      addPresetBtn.addEventListener("click", () => {
+        const name = String(presetNameField.value || "").trim();
+        if (!name) {
+          status.textContent = "Enter a custom preset name first.";
+          return;
+        }
+        const id = `custom_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+        const entry = {
+          id,
+          name,
+          builtIn: false,
+          values: getWhisperTuningValues()
+        };
+        whisperPresetOptionsCache = [...(whisperPresetOptionsCache || []), entry];
+        fillSelect(whisperPresetSelect, whisperPresetOptionsCache, id, (item) =>
+          item.builtIn ? `${item.name} (Built-in)` : `${item.name} (Custom)`
+        );
+        refreshPresetControls();
+        status.textContent = `Added custom preset: ${name}`;
+      });
+
+      updatePresetBtn.addEventListener("click", () => {
+        const selectedId = whisperPresetSelect.value;
+        const index = (whisperPresetOptionsCache || []).findIndex((item) => String(item.id) === String(selectedId));
+        if (index < 0 || whisperPresetOptionsCache[index].builtIn === true) {
+          status.textContent = "Select a custom preset to update.";
+          return;
+        }
+        const name = String(presetNameField.value || "").trim() || whisperPresetOptionsCache[index].name;
+        whisperPresetOptionsCache[index] = {
+          ...whisperPresetOptionsCache[index],
+          name,
+          values: getWhisperTuningValues()
+        };
+        fillSelect(whisperPresetSelect, whisperPresetOptionsCache, selectedId, (item) =>
+          item.builtIn ? `${item.name} (Built-in)` : `${item.name} (Custom)`
+        );
+        refreshPresetControls();
+        status.textContent = `Updated custom preset: ${name}`;
+      });
+
+      deletePresetBtn.addEventListener("click", () => {
+        const selectedId = whisperPresetSelect.value;
+        const selected = findPresetById(selectedId);
+        if (!selected || selected.builtIn === true) {
+          status.textContent = "Select a custom preset to delete.";
+          return;
+        }
+        whisperPresetOptionsCache = (whisperPresetOptionsCache || []).filter((item) => String(item.id) !== String(selectedId));
+        const fallbackId = "preset_high_chunk";
+        fillSelect(whisperPresetSelect, whisperPresetOptionsCache, fallbackId, (item) =>
+          item.builtIn ? `${item.name} (Built-in)` : `${item.name} (Custom)`
+        );
+        const fallback = findPresetById(fallbackId);
+        if (fallback && fallback.values) {
+          applyWhisperTuningValues(fallback.values);
+        }
+        refreshPresetControls();
+        status.textContent = `Deleted custom preset: ${selected.name}`;
+      });
+
+      downloadModelBtn.addEventListener("click", async () => {
+        status.textContent = "Downloading model...";
+        modelProgressFill.style.width = "0%";
+        modelProgressText.textContent = "Starting download...";
+        downloadModelBtn.disabled = true;
+        const result = await window.zenoa.downloadModel(devModelSelect.value);
+        status.textContent = result && result.message ? result.message : "Download complete.";
+        renderModelInstallState();
+      });
+
+      saveBtn.addEventListener("click", async () => {
+        status.textContent = "";
+        const isDev = devMode.checked === true;
+        const customPresetsForSave = (whisperPresetOptionsCache || [])
+          .filter((item) => item && item.builtIn !== true)
+          .map((item) => ({
+            id: item.id,
+            name: item.name,
+            values: item.values
+          }));
+        const payload = {
+          hotkey: capturedHotkey,
+          audioSourceMode: isDev ? "exact" : audioModeSelect.value,
+          captureId: Number(exactAudioSelect.value),
+          modelMode: modelModeSelect.value,
+          modelId: devModelSelect.value,
+          processingMethodId: processingMethodSelect.value,
+          whisperPresetId: whisperPresetSelect.value,
+          whisperCustomPresets: customPresetsForSave,
+          autoTypeOutput: autoTypeOutput.checked,
+          removeExpressions: removeExpressions.checked,
+          keepOverlayVisible: keepOverlayVisible.checked,
+          uiFontSize: Number(fontSizeSelect.value),
+          devMode: isDev,
+          whisperStepMs: Number(whisperStepMs.value),
+          whisperLengthMs: Number(whisperLengthMs.value),
+          whisperKeepMs: Number(whisperKeepMs.value),
+          whisperThreads: Number(whisperThreads.value),
+          whisperMaxTokens: Number(whisperMaxTokens.value),
+          whisperBeamSize: Number(whisperBeamSize.value),
+          whisperVadThreshold: Number(whisperVadThreshold.value),
+          whisperFreqThreshold: Number(whisperFreqThreshold.value)
+        };
+        const result = await window.zenoa.saveSettings(payload);
+        if (result && result.ok) {
+          status.textContent = "Settings saved.";
+          return;
+        }
+        status.textContent = result && result.error ? result.error : "Could not save settings.";
+      });
+
+      closeBtn.addEventListener("click", () => {
+        window.zenoa.closeSettings();
+      });
+
+      openOutputBtn.addEventListener("click", async () => {
+        const result = await window.zenoa.openOutputFolder();
+        if (result && result.ok) {
+          status.textContent = "Opened output folder.";
+          return;
+        }
+        status.textContent = result && result.error ? result.error : "Could not open output folder.";
+      });
+
+      window.addEventListener(
+        "wheel",
+        (event) => {
+          if (!document.scrollingElement) return;
+          event.preventDefault();
+          document.scrollingElement.scrollBy({ top: event.deltaY, left: 0, behavior: "auto" });
+        },
+        { passive: false, capture: true }
+      );
+
+      window.zenoa.onSettingsUpdated((payload) => applyPayload(payload));
+      window.zenoa.onModelDownloadProgress((payload) => {
+        if (!payload) return;
+        if (typeof payload.percent === "number") {
+          modelProgressFill.style.width = `${payload.percent}%`;
+        }
+        modelProgressText.textContent = payload.message || "";
+        if (payload.phase === "done" && typeof payload.percent !== "number") {
+          modelProgressFill.style.width = "100%";
+        }
+      });
+      window.zenoa.onDevModelsUpdated((payload) => {
+        if (!payload || !payload.devModels) return;
+        devModelsCache = payload.devModels;
+        fillSelect(devModelSelect, payload.devModels, devModelSelect.value || current.modelId, (item) => item.label);
+        renderModelInstallState();
+      });
+
+      loadPayload();
+    </script>
+  </body>
+</html>

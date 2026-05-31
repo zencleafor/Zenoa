@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zenoa Overlay</title>
+    <style>
+      :root {
+        --panel: #0f1622;
+        --panel-2: #101b2c;
+        --line: #23344b;
+        --text: #eef6ff;
+        --muted: #9db0c8;
+        --ok: #34d399;
+        --warn: #f59e0b;
+        --err: #f87171;
+        --btn: #1a283f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        color: var(--text);
+        font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      body {
+        padding: 0;
+      }
+
+      *::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      *::-webkit-scrollbar-track {
+        background: rgba(9, 14, 22, 0.7);
+        border-radius: 999px;
+      }
+
+      *::-webkit-scrollbar-thumb {
+        background: #2a3f5d;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+      }
+
+      *::-webkit-scrollbar-thumb:hover {
+        background: #35527a;
+        background-clip: padding-box;
+      }
+
+      .shell {
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        box-shadow: none;
+        padding: 10px;
+        -webkit-app-region: drag;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .view-full {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .header {
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #64748b;
+      }
+
+      .title {
+        font-size: 0.79rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #2fbf71;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 6px;
+        -webkit-app-region: no-drag;
+      }
+
+      button {
+        border: 1px solid var(--line);
+        background: var(--btn);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 0.86rem;
+        line-height: 1;
+        cursor: pointer;
+        height: 28px;
+      }
+
+      .icon-btn {
+        width: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icon-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: #d7e6fb;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .settings-icon {
+        width: 16px;
+        height: 16px;
+        fill: #d7e6fb;
+        stroke: none;
+      }
+
+      .body {
+        margin-top: 8px;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        -webkit-app-region: no-drag;
+      }
+
+      .transcript {
+        margin-top: 8px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        min-height: 86px;
+        max-height: none;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: auto;
+        background: rgba(10, 15, 24, 0.75);
+        padding: 10px;
+        font-size: 1rem;
+        line-height: 1.35;
+        white-space: pre-wrap;
+        -webkit-app-region: no-drag;
+      }
+
+      .full {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .actions {
+        margin-top: auto;
+        padding-top: 10px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        -webkit-app-region: no-drag;
+      }
+
+      .primary {
+        background: #1d4ed8;
+        border-color: #2d63da;
+        min-width: 76px;
+      }
+
+      .mini {
+        display: none;
+        -webkit-app-region: drag;
+      }
+
+      .mini button {
+        height: 36px;
+        -webkit-app-region: no-drag;
+      }
+
+      .mini-listen {
+        min-width: 132px;
+        font-size: 0.93rem;
+      }
+
+      .listen-off {
+        background: #1d4ed8;
+        border-color: #2d63da;
+      }
+
+      .listen-on {
+        background: #b91c1c;
+        border-color: #dc2626;
+      }
+
+      .state-ready .dot {
+        background: #2fbf71;
+      }
+
+      .state-ready .title {
+        color: #2fbf71;
+      }
+
+      .state-listening .dot {
+        background: #dc2626;
+      }
+
+      .state-listening .title {
+        color: #dc2626;
+      }
+
+      .view-mini .full {
+        display: none;
+      }
+
+      .view-mini .header {
+        display: none;
+      }
+
+      .view-mini {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .view-mini .mini {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell mode-idle state-ready view-mini" id="root">
+      <div class="header">
+        <div class="brand">
+          <div class="dot"></div>
+          <div class="title">Zenoa</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+            <svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.08-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.503.503 0 0 0-.6-.22l-2.49 1a7.143 7.143 0 0 0-1.69-.98l-.38-2.65A.488.488 0 0 0 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.23-1.17.56-1.69.98l-2.49-1a.503.503 0 0 0-.6.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.05.32-.08.65-.08.98s.03.66.08.98l-2.11 1.65a.507.507 0 0 0-.12.64l2 3.46c.13.22.39.31.62.22l2.49-1c.52.42 1.08.75 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.23 1.17-.56 1.69-.98l2.49 1c.23.09.49 0 .62-.22l2-3.46a.507.507 0 0 0-.12-.64l-2.11-1.65ZM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5Z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="miniBtn" title="Minimize View" aria-label="Minimize View">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M5 16h10"></path></svg>
+          </button>
+          <button class="icon-btn" id="hideBtn" title="Hide" aria-label="Hide">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12"></path><path d="M18 6l-12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="full">
+        <div class="body">
+          <div class="transcript" id="text"></div>
+        </div>
+        <div class="actions">
+          <button id="copyBtn">Copy</button>
+          <button class="primary" id="toggleBtn">Listen</button>
+        </div>
+      </div>
+
+      <div class="mini">
+        <button id="expandBtn" class="icon-btn" title="Expand" aria-label="Expand">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 3H3v5"></path>
+            <path d="M16 3h5v5"></path>
+            <path d="M8 21H3v-5"></path>
+            <path d="M16 21h5v-5"></path>
+            <path d="M3 8l6-5"></path>
+            <path d="M21 8l-6-5"></path>
+            <path d="M3 16l6 5"></path>
+            <path d="M21 16l-6 5"></path>
+          </svg>
+        </button>
+        <button class="primary mini-listen" id="miniToggleBtn">Listen</button>
+      </div>
+    </div>
+
+    <script>
+      const root = document.getElementById("root");
+      const text = document.getElementById("text");
+      const toggleBtn = document.getElementById("toggleBtn");
+      const miniToggleBtn = document.getElementById("miniToggleBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const hideBtn = document.getElementById("hideBtn");
+      const miniBtn = document.getElementById("miniBtn");
+      const expandBtn = document.getElementById("expandBtn");
+      const settingsBtn = document.getElementById("settingsBtn");
+
+      let listening = false;
+
+      const setMode = (nextMode) => {
+        const mode = nextMode || "idle";
+        root.classList.remove("mode-idle", "mode-listening", "mode-processing", "mode-error");
+        root.classList.add(`mode-${mode}`);
+      };
+
+      const setViewMode = (nextMode) => {
+        const viewMode = nextMode === "mini" ? "mini" : "full";
+        root.classList.remove("view-mini", "view-full");
+        root.classList.add(`view-${viewMode}`);
+      };
+
+      const updateListenLabels = () => {
+        const label = listening ? "Stop" : "Listen";
+        toggleBtn.textContent = label;
+        miniToggleBtn.textContent = label;
+        miniToggleBtn.classList.remove("listen-off", "listen-on");
+        miniToggleBtn.classList.add(listening ? "listen-on" : "listen-off");
+        root.classList.remove("state-ready", "state-listening");
+        root.classList.add(listening ? "state-listening" : "state-ready");
+      };
+
+      window.zenoa.onOverlayState((payload) => {
+        setMode(payload.mode);
+        setViewMode(payload.overlayViewMode);
+        listening = payload.listening === true;
+        updateListenLabels();
+        text.textContent = payload.partialText || "";
+        if (payload.uiFontSize) {
+          document.documentElement.style.fontSize = `${payload.uiFontSize}px`;
+        }
+      });
+
+      const toggleListening = async () => {
+        const result = await window.zenoa.toggleDictation();
+        if (result && typeof result.listening === "boolean") {
+          listening = result.listening;
+          updateListenLabels();
+        }
+        setTimeout(() => {
+          try {
+            window.blur();
+          } catch {
+            // no-op
+          }
+        }, 0);
+      };
+
+      toggleBtn.addEventListener("click", toggleListening);
+      miniToggleBtn.addEventListener("click", toggleListening);
+
+      copyBtn.addEventListener("click", async () => {
+        await window.zenoa.copyOverlayText();
+      });
+
+      hideBtn.addEventListener("click", () => {
+        window.zenoa.hideOverlay();
+      });
+
+      miniBtn.addEventListener("click", () => {
+        window.zenoa.setOverlayViewMode("mini");
+      });
+
+      expandBtn.addEventListener("click", () => {
+        window.zenoa.setOverlayViewMode("full");
+      });
+
+      settingsBtn.addEventListener("click", () => {
+        window.zenoa.openSettings();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "appId": "com.zenoa.app",
+  "productName": "Zenoa",
+  "icon": "src/zenoa/zenoa.ico",
+  "asar": true,
+  "directories": {
+    "output": "release/bundle"
+  },
+  "files": [
+    "dist/**/*",
+    "src/zenoa/**/*",
+    "whisper/bin/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "whisper/models/ggml-small.en.bin",
+      "to": "models/ggml-small.en.bin"
+    }
+  ],
+  "extraMetadata": {
+    "main": "dist/zenoa/main.js"
+  },
+  "win": {
+    "icon": "src/zenoa/zenoa.ico",
+    "signAndEditExecutable": false,
+    "target": [
+      {
+        "target": "dir",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  }
+}
