@@ -14,7 +14,7 @@ Zenoa is a local Whisper-based voice typing app for private, low-friction dictat
 ## Download
 
 - [Download Latest Release](https://github.com/Zencleafor/Zenoa/releases/latest)
-- [Project Website](https://zencleafor.github.io/Zenoa/)
+- [Project Website](https://zenoa.abslzero.in/)
 
 Each release includes two user options:
 
@@ -29,7 +29,8 @@ Each release includes two user options:
 2. Run the installer.
 3. Launch Zenoa from Start Menu/Desktop.
 
-Use this if you want the normal install flow.
+Use this if you want the normal install flow.  
+Default model is not bundled in setup; Zenoa downloads it on first launch if missing.
 
 ### Option 2: Portable (`.zip`)
 
@@ -37,7 +38,8 @@ Use this if you want the normal install flow.
 2. Extract it anywhere you want.
 3. Run `Zenoa.exe` from the extracted folder.
 
-Use this if you prefer a portable/no-install style.
+Use this if you prefer a portable/no-install style.  
+Default model is bundled in the ZIP release.
 
 ## First Launch Flow
 

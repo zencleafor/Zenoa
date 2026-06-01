@@ -253,6 +253,20 @@ function getUiPath(fileName: string): string {
   return path.join(app.getAppPath(), "src", "zenoa", fileName);
 }
 
+function getAppIconPath(): string | null {
+  const candidates = [
+    path.join(process.resourcesPath, "zenoa.ico"),
+    path.join(app.getAppPath(), "src", "zenoa", "zenoa.ico"),
+    path.join(app.getAppPath(), "src", "zenoa", "tray-icon.png")
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
 function getUserWhisperModelsDir(): string {
   return path.join(getRuntimeRootPath(), "models");
 }
@@ -884,16 +898,11 @@ function normalizeHotkey(raw: string): string | null {
 }
 
 function createTrayIcon() {
-  const diskCandidates = [
-    path.join(app.getAppPath(), "src", "zenoa", "zenoa.ico"),
-    path.join(app.getAppPath(), "src", "zenoa", "tray-icon.png")
-  ];
-  for (const diskCandidate of diskCandidates) {
-    if (fs.existsSync(diskCandidate)) {
-      const fromDisk = nativeImage.createFromPath(diskCandidate).resize({ width: 16, height: 16 });
-      if (!fromDisk.isEmpty()) {
-        return fromDisk;
-      }
+  const iconPath = getAppIconPath();
+  if (iconPath) {
+    const fromDisk = nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 });
+    if (!fromDisk.isEmpty()) {
+      return fromDisk;
     }
   }
   const svg = `
@@ -909,6 +918,7 @@ function createTrayIcon() {
 }
 
 function createOverlayWindow(): import("electron").BrowserWindow {
+  const appIconPath = getAppIconPath() ?? undefined;
   const window = new BrowserWindow({
     width: settings.overlayFullWidth,
     height: settings.overlayFullHeight,
@@ -923,6 +933,7 @@ function createOverlayWindow(): import("electron").BrowserWindow {
     alwaysOnTop: true,
     focusable: true,
     title: "Zenoa Overlay",
+    icon: appIconPath,
     backgroundColor: "#0f1622",
     webPreferences: {
       preload: getUiPath("preload.cjs"),
@@ -965,6 +976,7 @@ function createOverlayWindow(): import("electron").BrowserWindow {
 }
 
 function createSettingsWindow(): import("electron").BrowserWindow {
+  const appIconPath = getAppIconPath() ?? undefined;
   const window = new BrowserWindow({
     width: settings.settingsWindowWidth,
     height: settings.settingsWindowHeight,
@@ -975,6 +987,7 @@ function createSettingsWindow(): import("electron").BrowserWindow {
     minWidth: 520,
     minHeight: 560,
     title: "Zenoa Settings",
+    icon: appIconPath,
     autoHideMenuBar: true,
     backgroundColor: "#10151d",
     webPreferences: {

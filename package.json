@@ -30,8 +30,8 @@
     "dev": "npm run build && node scripts/run-electron.cjs .",
     "release:dir": "npm run clean:release && npm run build && electron-builder --win dir --x64 --config electron-builder.bundle.json",
     "release:zip": "npm run clean:release && npm run build && electron-builder --win zip --x64 --config electron-builder.bundle.json && node scripts/keep-final-release-files.cjs",
-    "release:setup": "npm run clean:release && npm run build && electron-builder --win nsis --x64 --config electron-builder.bundle.json && node scripts/keep-final-release-files.cjs",
-    "release:all": "npm run clean:release && npm run build && electron-builder --win zip nsis --x64 --config electron-builder.bundle.json && node scripts/keep-final-release-files.cjs"
+    "release:setup": "npm run clean:release && npm run build && electron-builder --win nsis --x64 --config electron-builder.setup.json && node scripts/keep-final-release-files.cjs",
+    "release:all": "npm run clean:release && npm run build && electron-builder --win zip --x64 --config electron-builder.bundle.json && electron-builder --win nsis --x64 --config electron-builder.setup.json && node scripts/keep-final-release-files.cjs"
   },
   "build": {
     "appId": "com.zenoa.app",
